@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ritesh Yadav | Backend Developer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+<script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins;}
+body{background:#020617;color:white;overflow-x:hidden;}
+#particles-js{position:fixed;width:100%;height:100%;z-index:-1;}
+
+/* NAVBAR */
+.navbar{
+position:fixed;top:0;width:100%;
+display:flex;justify-content:space-between;align-items:center;
+padding:15px 20px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(1px);
+z-index:1000;transition:0.3s;
+}
+.navbar.scrolled{background:rgba(2,6,23,0.9);}
+.logo{color:#38bdf8;font-weight:bold;}
+
+/* NAV */
+.nav-links{display:flex;gap:20px;list-style:none;}
+.nav-links a{color:white;text-decoration:none;}
+.nav-links a.active{color:#38bdf8;}
+.nav-btn{padding:8px 15px;background:#38bdf8;border:none;border-radius:6px;}
+.hamburger{display:none;font-size:1.8rem;cursor:pointer;}
+
+/* HERO */
+.hero-content{
+    align-items:center;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    max-width:500px;
+}
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:100px 60px;
+}
+.hero h1{line-height:1.2;font-size:3rem;}
+.highlight{color:#38bdf8;}
+.typing{color:#38bdf8;margin-top:10px;font-size:1.1rem;}
+.btn{margin-top:20px;padding:12px 25px;background:#38bdf8;border:none;border-radius:8px;}
+
+.hero img{
+  margin-top:30px;
+width:280px;border-radius:50%;
+box-shadow:0 0 60px #38bdf8;
+}
+
+/* PARALLAX */
+.parallax{
+height:250px;
+background:url('https://images.unsplash.com/photo-1518770660439-4636190af475');
+background-attachment:fixed;
+background-size:cover;
+}
+
+/* SECTION */
+.section{padding:80px 50px;}
+.section h2{color:#38bdf8;margin-bottom:20px;}
+
+/* SKILLS */
+.skill-bar{margin-bottom:20px;}
+.bar{height:10px;background:#1e293b;border-radius:10px;}
+.fill{height:100%;width:0;background:#38bdf8;transition:2s;}
+
+/* TIMELINE */
+.timeline{border-left:2px solid #38bdf8;padding-left:20px;}
+.timeline-item{margin-bottom:20px;}
+
+/* FADE */
+.fade{opacity:0;transform:translateY(30px);transition:1s;}
+.show{opacity:1;transform:translateY(0);}
+
+/* CTA */
+.cta{text-align:center;padding:60px;}
+
+/* MOBILE */
+@media (max-width:768px){
+
+.hamburger{display:block;color:white;}
+
+.nav-links{
+position:fixed;
+top:0;right:-100%;
+flex-direction:column;
+background:#020617;
+width:70%;height:100vh;
+padding:60px 20px;
+transition:0.3s;
+}
+.nav-links.active{right:0;}
+.nav-btn{display:none;}
+
+.hero{
+flex-direction:column;
+text-align:center;
+padding:120px 20px 40px;
+}
+.hero h1{font-size:2rem;}
+.hero img{width:200px;margin-top:20px;}
+
+.section{padding:50px 20px;}
+
+.call-bottom{
+position:fixed;
+bottom:15px;
+left:50%;
+transform:translateX(-50%);
+background:#38bdf8;
+color:black;
+padding:12px 25px;
+border-radius:30px;
+font-weight:bold;
+z-index:999;
+}
+}
+
+/* SHOW CALL BTN ONLY MOBILE */
+.call-bottom{display:none;}
+@media (max-width:768px){
+.call-bottom{display:block;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles-js"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+<div class="logo">Ritesh</div>
+
+<div class="hamburger" onclick="toggleMenu()">☰</div>
+
+<ul class="nav-links" id="navLinks">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#experience">Experience</a></li>
+<li><a href="#education">Education</a></li>
+</ul>
+
+<a href="tel:+917304748467" class="nav-btn" style="text-decoration:none;color:black;">Connect</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="hero-content">
+<h1>Hi, I'm <span class="highlight">Ritesh Yadav</span></h1>
+<div class="typing" id="typing"></div>
+
+<a href="tel:+917304748467" class="btn" style="text-decoration:none;color:black;">📞 Connect</a>
+</div>
+
+<img src="profile.png">
+</section>
+
+<div class="parallax"></div>
+
+<!-- ABOUT -->
+<section class="section fade" id="about">
+<h2>About</h2>
+<p>
+Passionate Backend Engineer | Scaling Systems & Optimizing Performance
+​I don't just write code; I build the digital backbone of high-performance web applications. With over 2.7 years of experience in the Node.js ecosystem, I specialize in transforming complex business requirements into scalable, secure, and future-ready backend architectures.
+​My approach combines technical precision with a focus on efficiency—whether that’s designing robust RESTful APIs, architecting modular microservices, or optimizing database schemas for peak performance. I bridge the gap between SQL and NoSQL environments to ensure data integrity and speed at scale.
+​Core Technical Expertise:
+​Backend: Node.js, Express.js, Microservices Architecture.
+​Databases: MongoDB, MySQL (Performance Tuning & Schema Design).
+​Security: JWT, OAuth, Secure API Integration.
+​Philosophy: Clean, maintainable code that prioritizes long-term scalability.
+​I thrive on solving the "hard" problems—latency issues, security bottlenecks, and architectural puzzles. If you’re building something that needs to scale, let's connect.
+</p>
+</section>
+
+<!-- SKILLS -->
+<section class="section fade" id="skills">
+<h2>Skills</h2>
+
+<div class="skill-bar">
+<p>Node.js</p>
+<div class="bar"><div class="fill" data-width="90%"></div></div>
+</div>
+
+<div class="skill-bar">
+<p>Express.js</p>
+<div class="bar"><div class="fill" data-width="80%"></div></div>
+</div>
+
+<div class="skill-bar">
+<p>JavaScript</p>
+<div class="bar"><div class="fill" data-width="95%"></div></div>
+</div>
+
+<div class="skill-bar">
+<p>MongoDB</p>
+<div class="bar"><div class="fill" data-width="85%"></div></div>
+</div>
+
+<div class="skill-bar">
+<p>AWS</p>
+<div class="bar"><div class="fill" data-width="75%"></div></div>
+</div>
+
+<div class="skill-bar">
+<p>React.js</p>
+<div class="bar"><div class="fill" data-width="95.5%"></div></div>
+</div>
+
+<div class="skill-bar">
+<p>MySQL</p>
+<div class="bar"><div class="fill" data-width="85%"></div></div>
+</div>
+
+<div class="skill-bar">
+<p>Cascading Style Sheet (CSS)</p>
+<div class="bar"><div class="fill" data-width="90%"></div></div>
+</div>
+
+<div class="skill-bar">
+<p>HTML</p>
+<div class="bar"><div class="fill" data-width="92%"></div></div>
+</div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="section fade" id="experience">
+<h2>Experience</h2>
+
+<div class="timeline">
+
+<!-- TATVA CLOUD -->
+<div class="timeline-item">
+<h3>Software Engineer</h3>
+<p><strong>Tatva Cloud Services</strong> · Full-time</p>
+<p class="sub">Jul 2024 – Present · 1 yr 9 mos</p>
+<p class="sub">On-site</p>
+</div>
+
+<!-- ICONNECT DIGITAL -->
+<div class="timeline-item">
+<h3>iConnect Digital</h3>
+<p class="sub">1 yr 6 mos · On-site</p>
+
+<div class="nested">
+    <h4>Software Engineer</h4>
+    <p class="sub">Jul 2023 – Jun 2024 · 1 yr</p>
+
+    <h4 style="margin-top:10px;">Custom App Developer (Freshworks)</h4>
+    <p class="sub">Jan 2023 – Jun 2023 · 6 mos · Internship</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section class="section fade" id="education">
+<h2>Education</h2>
+<div class="timeline">
+<div class="timeline-item">
+<h3>MCA - University of Mumbai</h3>
+<p>2021 - 2023</p>
+</div>
+
+<div class="timeline-item">
+<h3>BCA - Bharati Vidyapeeth</h3>
+<p>2018 - 2021</p>
+</div>
+
+<div class="timeline-item">
+<h3>HSC - Tilak College</h3>
+</div>
+
+<div class="timeline-item">
+<h3>SSC - Sai Holy Faith High School</h3>
+</div>
+</div>
+</section>
+
+<!-- LOTTIE -->
+<section class="section fade">
+<lottie-player src="https://assets2.lottiefiles.com/packages/lf20_w51pcehl.json"
+background="transparent" speed="1" style="width:300px;" loop autoplay>
+</lottie-player>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+<h2>Let’s Build Something Amazing 🚀</h2>
+<a href="tel:+917304748467" class="btn" style="text-decoration:none;color:black;">Call Now</a>
+</section>
+
+<a href="tel:+917304748467" class="call-bottom" style="text-decoration:none;color:black;">📞 Call Now</a>
+
+<script>
+/* NAV */
+function toggleMenu(){
+document.getElementById("navLinks").classList.toggle("active");
+}
+
+/* SWIPE CLOSE */
+let startX=0;
+const nav=document.getElementById("navLinks");
+
+nav.addEventListener("touchstart",(e)=>{
+startX=e.touches[0].clientX;
+});
+nav.addEventListener("touchmove",(e)=>{
+let currentX=e.touches[0].clientX;
+if(startX-currentX>50){
+nav.classList.remove("active");
+}
+});
+
+/* NAV SCROLL */
+window.addEventListener("scroll",()=>{
+document.getElementById("navbar")
+.classList.toggle("scrolled",window.scrollY>50);
+});
+
+/* ACTIVE LINK */
+const sections=document.querySelectorAll("section");
+const links=document.querySelectorAll(".nav-links a");
+
+window.addEventListener("scroll",()=>{
+let current="";
+sections.forEach(sec=>{
+if(pageYOffset>=sec.offsetTop-100){
+current=sec.id;
+}
+});
+links.forEach(link=>{
+link.classList.remove("active");
+if(link.getAttribute("href").includes(current)){
+link.classList.add("active");
+}
+});
+});
+
+/* TYPING */
+const words=["Backend Developer","Node.js Expert","API Specialist"];
+let i=0,j=0,isDeleting=false;
+function type(){
+let current=words[i];
+document.getElementById("typing").innerText=current.substring(0,j);
+
+if(!isDeleting){j++; if(j>current.length){isDeleting=true;setTimeout(type,1000);return;}}
+else{j--; if(j==0){isDeleting=false;i=(i+1)%words.length;}}
+
+setTimeout(type,isDeleting?50:100);
+}
+type();
+
+/* PARTICLES OPTIMIZED */
+const isMobile=window.innerWidth<768;
+particlesJS("particles-js",{
+particles:{
+number:{value:isMobile?30:80},
+size:{value:3},
+move:{speed:1},
+line_linked:{enable:true}
+}
+});
+
+/* FADE */
+const faders=document.querySelectorAll('.fade');
+window.addEventListener('scroll',()=>{
+faders.forEach(el=>{
+if(el.getBoundingClientRect().top<window.innerHeight-100){
+el.classList.add('show');
+}
+});
+});
+
+/* SKILL ANIMATION */
+window.addEventListener('scroll',()=>{
+document.querySelectorAll('.fill').forEach(el=>{
+if(el.getBoundingClientRect().top<window.innerHeight){
+el.style.width=el.dataset.width;
+}
+});
+});
+</script>
+
+</body>
+</html>
